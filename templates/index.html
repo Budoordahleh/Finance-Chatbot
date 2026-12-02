@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ bot_name }} - Finance Chatbot</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="chat-card">
+    <header class="chat-header">
+      <div>
+        <h1>💬 {{ bot_name }}</h1>
+        <p>Rule-based finance assistant</p>
+      </div>
+      <button id="reset-btn" type="button" title="Start a new conversation">↺ Reset</button>
+    </header>
+
+    <section id="messages" class="messages" aria-live="polite"></section>
+    <div id="quick-replies" class="quick-replies"></div>
+
+    <form id="chat-form" class="chat-form" autocomplete="off">
+      <input id="chat-input" type="text" maxlength="500" placeholder="Ask a finance question…" aria-label="Your message" required>
+      <button type="submit" id="send-btn">Send</button>
+    </form>
+    <footer class="disclaimer">General information only, not financial advice.</footer>
+  </main>
+  <script src="{{ url_for('static', filename='chat.js') }}"></script>
+</body>
+</html>

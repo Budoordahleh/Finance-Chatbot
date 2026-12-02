@@ -1,0 +1,308 @@
+{
+  "meta": {
+    "bot_name": "FinBot",
+    "welcome": [
+      "Hello! 👋 I'm **FinBot**, a rule-based finance assistant.",
+      "I can explain income, expenses, budgeting, savings and more, and I can calculate your remaining balance.",
+      "Pick a topic below or type your question."
+    ],
+    "fallback": [
+      "Sorry, I didn't understand that. 🤔",
+      "Could you rephrase your question, or choose one of the topics below?"
+    ],
+    "error": [
+      "Something went wrong on my side, but I'm still here. 🙂",
+      "Please try again or pick one of the topics below."
+    ],
+    "default_quick_replies": [
+      "What is income?",
+      "What are expenses?",
+      "How do I create a budget?",
+      "How can I save money?",
+      "Calculate my balance",
+      "Assets vs liabilities"
+    ]
+  },
+
+  "rules": [
+    {
+      "id": "greeting",
+      "title": "Greeting",
+      "max_words": 5,
+      "keywords": ["hello", "hi", "hey", "good morning", "good afternoon", "good evening", "greetings", "salam", "assalamu alaikum"],
+      "response": ["Hello! 👋 I'm FinBot, your finance assistant.", "What would you like to learn about today?"]
+    },
+    {
+      "id": "thanks",
+      "title": "Thanks",
+      "max_words": 6,
+      "keywords": ["thanks", "thank you", "thx", "much appreciated"],
+      "response": ["You're welcome! 😊 Ask me anything else about money, or pick a topic below."]
+    },
+    {
+      "id": "goodbye",
+      "title": "Goodbye",
+      "max_words": 5,
+      "keywords": ["bye", "goodbye", "see you", "see ya"],
+      "response": ["Goodbye! 👋 Come back any time you want to talk about your finances."]
+    },
+    {
+      "id": "reset",
+      "title": "Reset conversation",
+      "type": "reset",
+      "max_words": 4,
+      "keywords": ["reset", "start over", "restart"],
+      "response": ["Conversation reset."]
+    },
+    {
+      "id": "help",
+      "title": "Help / topics",
+      "keywords": ["help", "menu", "topics", "what can you do", "options", "what do you know"],
+      "response": [
+        "Here is what I can help with:",
+        "• Income and expenses",
+        "• Budgeting (including the 50/30/20 rule)",
+        "• Saving money and emergency funds",
+        "• Assets, liabilities and net worth",
+        "• Debt, credit scores, interest and inflation",
+        "• Investing basics, taxes and insurance",
+        "• Financial reports (income statement, balance sheet, cash flow)",
+        "• Calculating your remaining balance (Income - Expenses)"
+      ]
+    },
+    {
+      "id": "income",
+      "amount_aware": true,
+      "title": "Income",
+      "keywords": ["income", "salary", "earnings", "wages", "paycheck", "revenue"],
+      "response": [
+        "**Income** is all the money you receive over a period of time (usually a month).",
+        "",
+        "Common types:",
+        "• **Earned income**: salary, wages, bonuses, freelance work",
+        "• **Passive income**: rent, interest, dividends",
+        "• **Other income**: pensions, benefits, gifts",
+        "",
+        "**Gross income** is before taxes; **net income** is what you actually take home.",
+        "💡 Always use your **net** income when you build a budget."
+      ],
+      "quick_replies": ["What are expenses?", "How do I create a budget?", "Calculate my balance"]
+    },
+    {
+      "id": "expenses",
+      "amount_aware": true,
+      "title": "Expenses",
+      "keywords": ["expense", "expenses", "spending", "bills", "track expenses", "expense tracking", "costs"],
+      "response": [
+        "**Expenses** are the money you spend. The main categories are:",
+        "• **Fixed**: rent, loan payments, insurance (same every month)",
+        "• **Variable**: groceries, fuel, utilities (change every month)",
+        "• **Discretionary (wants)**: dining out, entertainment, hobbies",
+        "• **Irregular**: annual fees, repairs, gifts (plan for them monthly)",
+        "",
+        "💡 To manage expenses: write down every purchase for 30 days, group them by category, then cut the discretionary ones first."
+      ],
+      "quick_replies": ["How do I create a budget?", "How can I save money?", "Calculate my balance"]
+    },
+    {
+      "id": "budgeting",
+      "title": "Budgeting",
+      "keywords": ["budget", "budgeting", "monthly budget", "create a budget", "spending plan", "plan my money"],
+      "response": [
+        "**How to create a simple monthly budget:**",
+        "1. Add up your **net monthly income**.",
+        "2. List your **fixed expenses** (rent, loans, insurance).",
+        "3. List your **variable expenses** (food, transport, utilities).",
+        "4. Set a **savings goal** and treat it like a bill.",
+        "5. Subtract total expenses and savings from income. The result should be zero or more.",
+        "6. **Review** at the end of the month and adjust.",
+        "",
+        "Want a ready-made split? Ask me about the 50/30/20 rule."
+      ],
+      "quick_replies": ["50/30/20 rule", "How can I save money?", "Calculate my balance"]
+    },
+    {
+      "id": "rule_50_30_20",
+      "title": "50/30/20 rule",
+      "keywords": ["50 30 20"],
+      "response": [
+        "**The 50/30/20 rule** splits your net income into three parts:",
+        "• **50% Needs**: rent, food, utilities, transport, minimum debt payments",
+        "• **30% Wants**: dining out, entertainment, subscriptions",
+        "• **20% Savings and extra debt payments**",
+        "",
+        "Example: net income of 1000 → 500 needs, 300 wants, 200 savings.",
+        "It is a guideline, so adjust the percentages to your situation."
+      ],
+      "quick_replies": ["How can I save money?", "Calculate my balance", "Emergency fund"]
+    },
+    {
+      "id": "savings",
+      "title": "Savings",
+      "keywords": ["save", "saving", "savings", "save money", "saving money"],
+      "response": [
+        "**Ways to save money:**",
+        "• **Pay yourself first**: move money to savings as soon as you are paid.",
+        "• **Automate** a fixed transfer every month.",
+        "• **Set a goal** with an amount and a date (for example 1200 in 12 months = 100 per month).",
+        "• **Cut small leaks**: unused subscriptions, impulse buys.",
+        "• **Build an emergency fund** of 3 to 6 months of expenses.",
+        "• **Wait 24 hours** before non-essential purchases.",
+        "",
+        "A common target is saving **20% of your income**."
+      ],
+      "quick_replies": ["Emergency fund", "50/30/20 rule", "Calculate my balance"]
+    },
+    {
+      "id": "calculator",
+      "title": "Balance calculator",
+      "type": "calculator",
+      "keywords": ["calculate", "calculator", "remaining balance", "how much is left", "how much do i have left", "left over", "leftover"],
+      "response": ["Let's calculate your balance."]
+    },
+    {
+      "id": "assets_liabilities",
+      "title": "Assets and liabilities",
+      "keywords": ["asset", "assets", "liability", "liabilities"],
+      "response": [
+        "**Assets** are things you own that have value. **Liabilities** are money you owe.",
+        "",
+        "• **Assets**: cash, bank accounts, investments, property, a car",
+        "• **Liabilities**: loans, mortgage, credit card balances, unpaid bills",
+        "",
+        "**Key difference:** assets put value in your pocket; liabilities take value out.",
+        "**Net Worth = Total Assets - Total Liabilities**"
+      ],
+      "quick_replies": ["What is net worth?", "How do I pay off debt?", "Calculate my balance"]
+    },
+    {
+      "id": "net_worth",
+      "title": "Net worth",
+      "keywords": ["net worth", "networth"],
+      "response": [
+        "**Net worth** shows your overall financial position:",
+        "**Net Worth = Total Assets - Total Liabilities**",
+        "",
+        "Example: assets of 50,000 and debts of 20,000 → net worth of 30,000.",
+        "Calculate it every 6 to 12 months to see if you are moving in the right direction."
+      ],
+      "quick_replies": ["Assets vs liabilities", "How do I pay off debt?", "How can I save money?"]
+    },
+    {
+      "id": "emergency_fund",
+      "title": "Emergency fund",
+      "keywords": ["emergency fund", "emergency", "rainy day"],
+      "response": [
+        "An **emergency fund** is money set aside for surprises such as job loss, medical bills or urgent repairs.",
+        "• Target: **3 to 6 months** of essential expenses",
+        "• Start small: aim for one month first",
+        "• Keep it in an easy-access savings account, separate from daily spending",
+        "• Use it only for real emergencies, then refill it"
+      ],
+      "quick_replies": ["How can I save money?", "How do I create a budget?", "Calculate my balance"]
+    },
+    {
+      "id": "debt",
+      "title": "Debt",
+      "keywords": ["debt", "debts", "loan", "loans", "pay off", "snowball", "avalanche", "credit card debt"],
+      "response": [
+        "**Tips for paying off debt:**",
+        "• List every debt with its balance, interest rate and minimum payment.",
+        "• Always pay the **minimum** on all debts.",
+        "• Put extra money on one debt:",
+        "   - **Avalanche**: highest interest rate first (saves the most money)",
+        "   - **Snowball**: smallest balance first (quick wins, good motivation)",
+        "• Avoid taking on new debt while you pay the old ones."
+      ],
+      "quick_replies": ["What is interest?", "What is a credit score?", "How do I create a budget?"]
+    },
+    {
+      "id": "credit_score",
+      "title": "Credit score",
+      "keywords": ["credit score", "credit report", "credit rating"],
+      "response": [
+        "A **credit score** is a number that shows lenders how reliably you repay debt.",
+        "Main factors: payment history, amount owed, length of credit history, new credit and types of credit.",
+        "To improve it: pay on time, keep card balances low, and avoid applying for many loans at once."
+      ],
+      "quick_replies": ["How do I pay off debt?", "What is interest?", "How can I save money?"]
+    },
+    {
+      "id": "interest",
+      "title": "Interest",
+      "keywords": ["interest", "interest rate", "simple interest", "compound interest", "apr"],
+      "response": [
+        "**Interest** is the cost of borrowing money, or the reward for saving it.",
+        "• **Simple interest**: calculated only on the original amount.",
+        "• **Compound interest**: calculated on the amount plus earlier interest (\"interest on interest\").",
+        "",
+        "Compounding helps savers and hurts borrowers. The earlier you save, the more it grows."
+      ],
+      "quick_replies": ["How can I save money?", "How do I pay off debt?", "What is inflation?"]
+    },
+    {
+      "id": "inflation",
+      "title": "Inflation",
+      "keywords": ["inflation", "purchasing power"],
+      "response": [
+        "**Inflation** is the general rise in prices over time, which lowers your **purchasing power**.",
+        "If inflation is 3% a year, something that costs 100 today will cost about 103 next year.",
+        "That is why money sitting idle slowly loses value, and why saving and investing matter."
+      ],
+      "quick_replies": ["What is interest?", "Investing basics", "How can I save money?"]
+    },
+    {
+      "id": "investing",
+      "title": "Investing basics",
+      "keywords": ["invest", "investing", "investment", "investments", "stocks", "bonds", "mutual fund", "etf", "diversification"],
+      "response": [
+        "**Investing basics:**",
+        "• **Stocks**: small ownership shares in companies (higher risk, higher potential return)",
+        "• **Bonds**: loans to governments or companies (lower risk, steadier return)",
+        "• **Funds**: baskets of many investments in one product",
+        "",
+        "Golden rules: build an emergency fund first, **diversify**, invest for the long term, and never invest money you may need soon.",
+        "ℹ️ This is general education, not personal investment advice."
+      ],
+      "quick_replies": ["Emergency fund", "What is inflation?", "What is interest?"]
+    },
+    {
+      "id": "financial_reports",
+      "title": "Financial reports",
+      "keywords": ["financial report", "financial reports", "financial statement", "financial statements", "income statement", "balance sheet", "cash flow", "profit and loss"],
+      "response": [
+        "**The three main financial reports:**",
+        "• **Income statement** (profit and loss): income minus expenses over a period → shows profit or loss.",
+        "• **Balance sheet**: a snapshot of assets, liabilities and equity at one date. Assets = Liabilities + Equity.",
+        "• **Cash flow statement**: actual cash coming in and going out, so you can see if you can pay your bills.",
+        "",
+        "For personal finance, a simple monthly income vs expenses summary works like a mini income statement."
+      ],
+      "quick_replies": ["Assets vs liabilities", "Calculate my balance", "What is net worth?"]
+    },
+    {
+      "id": "taxes",
+      "title": "Taxes",
+      "keywords": ["tax", "taxes", "taxable", "deduction", "deductions"],
+      "response": [
+        "**Taxes** are compulsory payments to the government, usually based on income, spending or property.",
+        "• **Income tax**: a share of what you earn",
+        "• **Sales/VAT**: added to purchases",
+        "• **Deductions** reduce the income that is taxed",
+        "Keep your receipts and records. Tax rules differ by country, so check your local tax authority."
+      ],
+      "quick_replies": ["What is income?", "How do I create a budget?", "Calculate my balance"]
+    },
+    {
+      "id": "insurance",
+      "title": "Insurance",
+      "keywords": ["insurance", "insure", "insured", "premium"],
+      "response": [
+        "**Insurance** protects you from large unexpected costs. You pay a regular **premium**, and the insurer covers specific losses.",
+        "Common types: health, car, home, life.",
+        "Compare coverage, not just price, and include premiums in your fixed expenses."
+      ],
+      "quick_replies": ["What are expenses?", "Emergency fund", "How do I create a budget?"]
+    }
+  ]
+}
